@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JARVIS AI Assistant</title>
+    <meta name="description" content="JARVIS - Just A Rather Very Intelligent System. Your personal AI assistant.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <!-- Boot Screen -->
+    <div id="boot-screen" class="boot-screen">
+        <div class="boot-content">
+            <div class="arc-reactor">
+                <div class="reactor-core"></div>
+                <div class="reactor-ring ring-1"></div>
+                <div class="reactor-ring ring-2"></div>
+                <div class="reactor-ring ring-3"></div>
+            </div>
+            <h1 class="boot-title">J.A.R.V.I.S</h1>
+            <p class="boot-subtitle">Just A Rather Very Intelligent System</p>
+            <div class="boot-progress">
+                <div class="boot-progress-bar"></div>
+            </div>
+            <p class="boot-status">Initializing neural networks...</p>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="app hidden">
+        <!-- Ambient Background -->
+        <div class="ambient-bg">
+            <div class="grid-lines"></div>
+            <div class="particle" style="--x:10%;--y:20%;--d:6s"></div>
+            <div class="particle" style="--x:80%;--y:30%;--d:8s"></div>
+            <div class="particle" style="--x:30%;--y:70%;--d:7s"></div>
+            <div class="particle" style="--x:60%;--y:50%;--d:9s"></div>
+            <div class="particle" style="--x:90%;--y:80%;--d:5s"></div>
+        </div>
+
+        <!-- Header -->
+        <header class="header" id="main-header">
+            <div class="header-left">
+                <div class="logo-mark">
+                    <div class="mini-reactor"></div>
+                </div>
+                <div>
+                    <h1 class="logo-text">JARVIS</h1>
+                    <span class="status-badge" id="status-badge">
+                        <span class="status-dot"></span> ONLINE
+                    </span>
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="system-stats">
+                    <div class="stat" id="stat-time">
+                        <span class="stat-label">TIME</span>
+                        <span class="stat-value" id="clock">--:--</span>
+                    </div>
+                    <div class="stat" id="stat-ai">
+                        <span class="stat-label">AI ENGINE</span>
+                        <span class="stat-value" id="ai-status">LOADING</span>
+                    </div>
+                    <div class="stat" id="stat-cmds">
+                        <span class="stat-label">COMMANDS</span>
+                        <span class="stat-value" id="cmd-count">0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" id="btn-settings" title="Settings">⚙️</button>
+                <button class="icon-btn" id="btn-clear" title="Clear Chat">🗑️</button>
+                <button class="icon-btn" id="btn-fullscreen" title="Fullscreen">⛶</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar - Quick Actions -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">QUICK COMMANDS</h3>
+                    <div class="quick-actions">
+                        <button class="action-btn" data-cmd="What time is it?" id="qa-time">
+                            <span class="action-icon">🕐</span><span>Time</span>
+                        </button>
+                        <button class="action-btn" data-cmd="What's the weather?" id="qa-weather">
+                            <span class="action-icon">🌤️</span><span>Weather</span>
+                        </button>
+                        <button class="action-btn" data-cmd="Show me the news" id="qa-news">
+                            <span class="action-icon">📰</span><span>News</span>
+                        </button>
+                        <button class="action-btn" data-cmd="Open YouTube" id="qa-youtube">
+                            <span class="action-icon">▶️</span><span>YouTube</span>
+                        </button>
+                        <button class="action-btn" data-cmd="Open WhatsApp" id="qa-whatsapp">
+                            <span class="action-icon">💬</span><span>WhatsApp</span>
+                        </button>
+                        <button class="action-btn" data-cmd="Turn on flashlight" id="qa-flash">
+                            <span class="action-icon">🔦</span><span>Flash</span>
+                        </button>
+                        <button class="action-btn" data-cmd="Tell me a joke" id="qa-joke">
+                            <span class="action-icon">😄</span><span>Joke</span>
+                        </button>
+                        <button class="action-btn" data-cmd="What can you do?" id="qa-help">
+                            <span class="action-icon">❓</span><span>Help</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">DEVICE CONTROL</h3>
+                    <div class="device-controls">
+                        <div class="control-row">
+                            <span>🔦 Flashlight</span>
+                            <label class="toggle" id="toggle-flash">
+                                <input type="checkbox"><span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="control-row">
+                            <span>📶 WiFi</span>
+                            <label class="toggle" id="toggle-wifi">
+                                <input type="checkbox" checked><span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="control-row">
+                            <span>🔵 Bluetooth</span>
+                            <label class="toggle" id="toggle-bt">
+                                <input type="checkbox"><span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="control-row">
+                            <span>🔊 Volume</span>
+                            <input type="range" min="0" max="100" value="50" class="slider" id="volume-slider">
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Chat Area -->
+            <section class="chat-container" id="chat-container">
+                <div class="chat-messages" id="chat-messages">
+                    <div class="welcome-message">
+                        <div class="welcome-reactor">
+                            <div class="reactor-core"></div>
+                            <div class="reactor-ring ring-1"></div>
+                            <div class="reactor-ring ring-2"></div>
+                        </div>
+                        <h2>Welcome, Sir</h2>
+                        <p>I am JARVIS, your personal AI assistant. How may I help you today?</p>
+                        <div class="welcome-suggestions">
+                            <button class="suggestion-chip" data-cmd="What can you do?">What can you do?</button>
+                            <button class="suggestion-chip" data-cmd="Tell me a joke">Tell me a joke</button>
+                            <button class="suggestion-chip" data-cmd="What's the weather?">Weather update</button>
+                            <button class="suggestion-chip" data-cmd="Show me the news">Latest news</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <div class="chat-input-area" id="chat-input-area">
+                    <div class="input-wrapper">
+                        <input type="text" id="chat-input" class="chat-input" 
+                               placeholder="Type a command or ask me anything..." 
+                               autocomplete="off" spellcheck="false">
+                        <button class="voice-btn" id="btn-voice" title="Voice Input (Hold to speak)">
+                            <div class="mic-icon">🎤</div>
+                            <div class="voice-waves">
+                                <span></span><span></span><span></span><span></span><span></span>
+                            </div>
+                        </button>
+                        <button class="send-btn" id="btn-send" title="Send">
+                            <span>➤</span>
+                        </button>
+                    </div>
+                    <p class="input-hint">Say <strong>"Hey Jarvis"</strong> to activate voice mode • Press <strong>Enter</strong> to send</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+name: jarvis_assistant
+description: "JARVIS AI Android Assistant - Your personal AI powered by Gemini"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  http: ^1.3.0
+  provider: ^6.1.4
+  speech_to_text: ^7.0.0
+  flutter_tts: ^4.2.0
+  google_fonts: ^6.2.1
+  permission_handler: ^11.4.0
+  shared_preferences: ^2.5.3
+  animate_do: ^3.3.4
+  lottie: ^3.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

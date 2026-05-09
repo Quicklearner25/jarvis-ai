@@ -1,0 +1,64 @@
+name: jarvis_assistant
+description: JARVIS AI Android Assistant - Your personal AI powered by Gemini
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+  flutter: '>=3.16.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # HTTP & API
+  http: ^1.2.0
+  dio: ^5.4.0
+  
+  # Voice & Speech
+  speech_to_text: ^6.6.0
+  flutter_tts: ^4.0.2
+  
+  # UI & Design
+  google_fonts: ^6.1.0
+  flutter_animate: ^4.5.0
+  lottie: ^3.0.0
+  glassmorphism: ^3.0.0
+  
+  # State Management
+  provider: ^6.1.1
+  
+  # Device Control
+  flashlight_plus: ^0.0.1
+  url_launcher: ^6.2.2
+  permission_handler: ^11.3.0
+  
+  # Storage
+  shared_preferences: ^2.2.2
+  
+  # Notifications
+  flutter_local_notifications: ^17.0.0
+  
+  # Camera (Phase 4)
+  camera: ^0.11.0
+  
+  cupertino_icons: ^1.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    - assets/images/
+    - assets/animations/
+  
+  fonts:
+    - family: Orbitron
+      fonts:
+        - asset: assets/fonts/Orbitron-Regular.ttf
+        - asset: assets/fonts/Orbitron-Bold.ttf
+          weight: 700

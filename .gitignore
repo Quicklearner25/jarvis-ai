@@ -1,0 +1,38 @@
+# JARVIS AI Dependencies
+__pycache__/
+*.pyc
+*.pyo
+.env
+data/
+*.log
+
+# Flutter
+jarvis_app/.dart_tool/
+jarvis_app/.packages
+jarvis_app/build/
+jarvis_app/.flutter-plugins
+jarvis_app/.flutter-plugins-dependencies
+jarvis_app/android/.gradle/
+jarvis_app/android/local.properties
+jarvis_app/android/app/debug/
+jarvis_app/android/app/profile/
+jarvis_app/android/app/release/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# APK releases (keep the releases/ folder tracked)
+jarvis_app/build/
+
+# Miscellaneous
+*.bak
+*.tmp
